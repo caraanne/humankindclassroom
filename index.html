@@ -80,9 +80,9 @@
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "US",
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
+            "merchantReturnDays": 7,
             "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
+            "returnFees": "https://schema.org/ReturnShippingFees"
           }
         },
         "audience": {
@@ -119,13 +119,6 @@
           "executive functioning"
         ],
         "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free Digital Curriculum",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
           {
             "@type": "Offer",
             "name": "humanKIND Classroom Kit",
@@ -326,10 +319,19 @@
     .btn-green { background: var(--teal-green); color: white; box-shadow: 0 4px 14px rgba(74,166,148,0.3); }
     .btn-outline { background: transparent; color: var(--dusty-navy); border: 2px solid var(--dusty-navy); }
     .btn-outline:hover { background: var(--dusty-navy); color: white; }
+    .tier-card .btn-green { border: 2px solid var(--teal-green); }
+    .tier-card .btn-blue { border: 2px solid var(--teal-blue); }
+    .tier-card .btn-navy { border: 2px solid var(--dusty-navy); }
+    .tier-card .btn-green:hover { background: transparent; color: var(--teal-green); box-shadow: none; }
+    .tier-card .btn-blue:hover { background: transparent; color: var(--teal-blue); box-shadow: none; }
+    .tier-card .btn-navy:hover { background: transparent; color: var(--dusty-navy); box-shadow: none; }
+    .btn-blue { background: var(--teal-blue); color: white; box-shadow: 0 4px 14px rgba(126,190,201,0.35); }
+    .btn-navy { background: var(--dusty-navy); color: white; box-shadow: 0 4px 14px rgba(88,119,146,0.3); }
     .btn-golden { background: var(--golden); color: var(--brown); }
     .btn-white { background: white; color: var(--dusty-navy); }
     .btn-coral { background: var(--coral); color: white; box-shadow: 0 4px 14px rgba(244,73,51,0.3); }
-    .btn-coral:hover { background: #d63d29; }
+    .btn-coral { border: 2px solid var(--coral); }
+    .btn-coral:hover { background: transparent; color: var(--coral); box-shadow: none; }
     .btn-coral-outline { background: transparent; color: var(--coral); border: 2px solid var(--coral); }
     .btn-coral-outline:hover { background: var(--coral); color: white; }
 
@@ -555,6 +557,8 @@
       display: flex; align-items: flex-start; gap: 10px;
     }
 
+    .tier-features li.tier-plus { font-weight: 700; color: var(--dusty-navy); }
+    .tier-features li.tier-plus::before { content: none; display: none; }
     .tier-features li::before {
       content: '\2713'; color: var(--teal-green);
       font-weight: 900; flex-shrink: 0; font-size: 0.88rem; margin-top: 1px;
@@ -886,6 +890,9 @@
       .hero-buttons .btn { width: 100%; text-align: center; }
 
       .quick-facts-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .quick-facts-grid > div { padding: 20px 10px !important; }
+      .quick-facts-grid > div > div:first-child { font-size: 1.05rem !important; }
+      .quick-facts-grid > div > div:last-child { white-space: normal !important; }
 
       .rhythm { gap: 16px; justify-content: center; }
       .rhythm-step { min-width: unset; width: calc(20% - 16px); flex: 1 1 calc(20% - 16px); padding: 12px 8px; }
@@ -956,12 +963,10 @@
   </a>
   <nav>
     <a href="#how-it-works">How It Works</a>
-    <a href="#free-program">Free Program</a>
     <a href="#pricing">Pricing</a>
     <a href="schools.html">For Schools</a>
     <a href="about.html">About Cara</a>
     <a href="mailto:hello@worldoflittledude.com" style="font-size:0.82rem; color:#888;">hello@worldoflittledude.com</a>
-    <a href="schools.html" class="nav-cta">School Partnerships</a>
   </nav>
   <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -971,11 +976,9 @@
 <!-- MOBILE NAV -->
 <div class="mobile-nav" id="mobileNav">
   <a href="#how-it-works" onclick="closeMenu()">How It Works</a>
-  <a href="#free-program" onclick="closeMenu()">Free Program</a>
   <a href="#pricing" onclick="closeMenu()">Pricing</a>
   <a href="schools.html" onclick="closeMenu()">For Schools</a>
   <a href="about.html">About Cara</a>
-  <a href="#free-program" class="nav-cta btn btn-green" onclick="closeMenu()">Apply for Free Access</a>
 </div>
 
 <!-- HERO -->
@@ -983,13 +986,13 @@
   <div class="wrap">
     <div class="hero-inner">
       <div>
-        <span class="hero-badge">Pre-K through Second Grade</span>
+        <span class="hero-badge">Pre-K to Grade 2</span>
         <h1>Social skills curriculum for early childhood classrooms.</h1>
-        <p style="font-weight:700; color:var(--teal-green); font-size:1.05rem; margin-bottom:10px;">Smoother transitions. Stronger friendships.<br/>More confident communicators.</p>
+        <p style="font-weight:700; color:var(--teal-green); font-size:1.05rem; margin-bottom:10px;">Smoother transitions, kinder classrooms,<br/>and a plan your staff can use from day one.</p>
         <p>You show up, you redirect, you model, and you try again. But some mornings, transitions fall apart, feelings overflow, and friendship is harder than it should be. That is not always a classroom management problem. Sometimes, it is a skills gap. And skills can be taught. humanKIND Classroom gives educators a simple, story-based way to proactively teach young children the social skills they need for everyday classroom life.</p>
         <div class="hero-buttons">
-          <a href="schools.html" class="btn btn-coral">Explore School Partnerships</a>
-          <a href="#pricing" class="btn btn-coral-outline">See All Options</a>
+          <a href="#" class="btn btn-coral" onclick="openPopup();return false;">Get the Free Book + Lesson Plan</a>
+          <a href="#pricing" class="btn btn-coral-outline">Find the Right Fit for Your School</a>
         </div>
       </div>
       <div class="hero-image">
@@ -1004,7 +1007,7 @@
   <div class="wrap">
     <div class="challenge-intro">
       <span class="section-label">The Classroom Challenge</span>
-      <h2>Keep your hands to yourself. Walk, don't run. Use your words.</h2>
+      <h2>Keep your hands to yourself.<br><span style="white-space:nowrap;">Walk, don't run.</span> Use your words.</h2>
       <p>If you are saying these things ten times a day, it is not a discipline problem. These are skills your students have not learned yet. humanKIND gives you a way to teach them proactively -- before the moment, not in it.</p>
     </div>
     <div class="challenge-tags">
@@ -1096,22 +1099,22 @@
 <!-- QUICK FACTS -->
 <section style="background: white; padding: 40px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
   <div class="wrap">
-    <div class="quick-facts-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; max-width: 860px; margin: 0 auto; background: #eee; border-radius: 16px; overflow: hidden;">
+    <div class="quick-facts-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; max-width: 980px; margin: 0 auto; background: #eee; border-radius: 16px; overflow: hidden;">
       <div style="background: white; padding: 24px 20px; text-align: center;">
-        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.6rem; color:var(--teal-green); line-height:1; margin-bottom:6px;">Ages 3–8</div>
-        <div style="font-size:0.82rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap;">Pre-K through Grade 2</div>
+        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.35rem; color:var(--teal-green); line-height:1; margin-bottom:6px; white-space:nowrap;">Pre-K to Grade 2</div>
+        <div style="font-size:0.82rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap;">Ages 3 to 8</div>
       </div>
       <div style="background: white; padding: 24px 20px; text-align: center;">
-        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.6rem; color:var(--teal-green); line-height:1; margin-bottom:6px;">15–20 min</div>
+        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.35rem; color:var(--teal-green); line-height:1; margin-bottom:6px; white-space:nowrap;">5–20 min</div>
         <div style="font-size:0.82rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Per lesson</div>
       </div>
       <div style="background: white; padding: 24px 20px; text-align: center;">
-        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.6rem; color:var(--teal-green); line-height:1; margin-bottom:6px;">9 themes</div>
+        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.35rem; color:var(--teal-green); line-height:1; margin-bottom:6px; white-space:nowrap;">9 themes</div>
         <div style="font-size:0.82rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Story-based units</div>
       </div>
       <div style="background: white; padding: 24px 20px; text-align: center;">
-        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.6rem; color:var(--teal-green); line-height:1; margin-bottom:6px;">Free–$397</div>
-        <div style="font-size:0.82rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Digital free / Full kit</div>
+        <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:1.35rem; color:var(--teal-green); line-height:1; margin-bottom:6px; white-space:nowrap;">3 ways to start</div>
+        <div style="font-size:0.74rem; color:#888; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; white-space:nowrap;">Kit, workshop or partnership</div>
       </div>
     </div>
   </div>
@@ -1129,7 +1132,7 @@
       <div>
         <p style="color:rgba(255,255,255,0.75); font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Created by</p>
         <h3 style="color:white; font-size:1.6rem; margin-bottom:14px;">Cara Zelas</h3>
-        <p style="color:rgba(255,255,255,0.92); font-size:0.97rem; line-height:1.7; margin-bottom:0;">AMS-certified Montessori educator with 20+ years in early childhood classrooms. Published on Edutopia. Speaker at SXSW EDU, New York Public Library, Child Australia, and the Connecticut Afterschool Network. Creator of the humanKIND Classroom program, inspired by Little Dude -- a real therapy dog who visits classrooms and libraries.</p>
+        <p style="color:rgba(255,255,255,0.92); font-size:0.97rem; line-height:1.7; margin-bottom:0;">AMS-certified Montessori educator with 20+ years working with young children as a teacher and afterschool program director. Published on Edutopia. Speaker at SXSW EDU, New York Public Library, Child Australia, and the Connecticut Afterschool Network. Creator of the humanKIND Classroom program, inspired by Little Dude. Little Dude is a real dog. His classroom and hospital visits as a Good Dog Foundation therapy dog inspired the series.</p>
         <a href="about.html" style="display:inline-block; margin-top:18px; color:white; font-weight:700; font-size:0.92rem; border-bottom:2px solid rgba(255,255,255,0.5); text-decoration:none;">Meet Cara &rarr;</a>
       </div>
     </div>
@@ -1141,32 +1144,12 @@
   <div class="wrap">
     <div class="pricing-intro">
       <span class="section-label">Your Options</span>
-      <h2>Start free. Upgrade when you are ready.</h2>
-      <p>Whether you are an individual teacher exploring a new approach or a school director ready to bring humanKIND Classroom to everyone, there is a place to begin.</p>
+      <h2>Choose How to Bring humanKIND Classroom<br>to Your School</h2>
+      <p>Practical, play-based social skills and classroom routines for Pre-K to Grade 2 educators. Whether you're looking for ready-to-use resources, hands-on professional development, or in-classroom support, there's a way to get started.</p>
     </div>
     <div class="pricing-tiers">
 
       <!-- Tier 1 -->
-      <div class="tier-card">
-        <div class="tier-header" style="background: var(--teal-blue); min-height: 168px; display:flex; flex-direction:column; justify-content:center;">
-          <p class="tier-label">Free Digital Curriculum</p>
-          <div class="tier-price">Free</div>
-          <p class="tier-price-sub">Always</p>
-        </div>
-        <div class="tier-body">
-          <p style="font-size:0.82rem; font-weight:700; color:var(--teal-blue); margin-bottom:16px; font-style:italic;">Do it yourself, at your own pace.</p>
-          <ul class="tier-features">
-            <li>Complete nine-theme digital curriculum</li>
-            <li>Nine digital Little Dude books</li>
-            <li>Ready-to-use lesson plans and activities</li>
-            <li>30-minute pre-recorded online Professional Development Workshop</li>
-            <li>Access following an introductory call with Cara</li>
-          </ul>
-          <a href="#free-program" class="btn btn-outline" style="width:100%;text-align:center;display:block;">Apply for Free Access</a>
-        </div>
-      </div>
-
-      <!-- Tier 2 -->
       <div class="tier-card">
         <div class="tier-header" style="background: var(--teal-green); min-height: 168px; display:flex; flex-direction:column; justify-content:center;">
           <p class="tier-label">Classroom Kit</p>
@@ -1184,105 +1167,60 @@
             <li>30-minute Curriculum Implementation Call with Cara</li>
             <li>Free U.S. shipping</li>
           </ul>
-          <a href="kit.html" class="btn btn-green" style="width:100%;text-align:center;display:block;">Get the Classroom Kit &middot; $397</a>
+          <a href="kit.html" class="btn btn-green" style="width:100%;text-align:center;display:block;">Explore the Classroom Kit</a>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tier-card">
+        <div class="tier-header" style="background: var(--teal-blue); min-height: 168px; display:flex; flex-direction:column; justify-content:center;">
+          <p class="tier-label">Professional Development</p>
+          <div class="tier-price">$1,500</div>
+          <p class="tier-price-sub">For your teaching team</p>
+        </div>
+        <div class="tier-body">
+          <p style="font-size:0.82rem; font-weight:700; color:var(--teal-blue); margin-bottom:16px; font-style:italic;">Learn it together. Use it tomorrow.</p>
+          <ul class="tier-features">
+            <li>3 hours of certified professional development for your teaching team</li>
+            <li>Hands-on, play-based strategies for social skills</li>
+            <li>Routines teachers can use for transitions and behavior management</li>
+            <li>Complete digital curriculum</li>
+            <li>Classroom management cheat sheets</li>
+            <li>Ready-to-use parent newsletters</li>
+            <li>Teacher self-care tools</li>
+            <li>30-minute follow-up check-in</li>
+          </ul>
+          <a href="schools.html" class="btn btn-blue" style="width:100%;text-align:center;display:block;">Explore Professional Development</a>
         </div>
       </div>
 
       <!-- Tier 3 -->
-      <div class="tier-card" style="position:relative;">
-        <div class="tier-featured-badge">Recommended for Schools</div>
-        <div class="tier-header" style="background: var(--dusty-navy); min-height: 168px; display:flex; flex-direction:column; justify-content:center; padding-top: 52px;">
+      <div class="tier-card">
+        <div class="tier-header" style="background: var(--dusty-navy); min-height: 168px; display:flex; flex-direction:column; justify-content:center;">
           <p class="tier-label">School Partnerships</p>
-          <div class="tier-price" style="font-size:2.2rem;">From $1,800</div>
-          <p class="tier-price-sub">For one classroom</p>
+          <div class="tier-price" style="font-size:2.2rem;">From $2,000</div>
+          <p class="tier-price-sub">Professional development<br>&amp; classroom modeling</p>
         </div>
         <div class="tier-body">
           <p style="font-size:0.82rem; font-weight:700; color:var(--dusty-navy); margin-bottom:16px; font-style:italic;">We train your teachers. They deliver it.</p>
           <ul class="tier-features">
-            <li>Complete nine-theme curriculum</li>
-            <li>One physical Classroom Kit per classroom</li>
-            <li>90-minute live, in-person Professional Development Workshop (vs. 30-min pre-recorded for individual teachers)</li>
-            <li>Live classroom lesson demonstration</li>
-            <li>Ready-to-use parent newsletters</li>
-            <li>Follow-up check-in and implementation support</li>
-            <li>Guided and Premium Partnership options</li>
+            <li class="tier-plus">Everything in Professional Development, plus:</li>
+            <li>A Classroom Kit (additional kits available)</li>
+            <li>Live demonstration lesson in one classroom (separate visit)</li>
+            <li>Onboarding guide for new teachers and substitutes</li>
+            <li>Parent communication templates for behavior incidents</li>
+            <li>Premium Partnership options available</li>
           </ul>
-          <a href="schools.html" class="btn btn-outline" style="width:100%;text-align:center;display:block;">Explore School Partnerships</a>
+          <a href="schools.html" class="btn btn-navy" style="width:100%;text-align:center;display:block;">Explore School Partnerships</a>
         </div>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- FREE PROGRAM -->
-<section style="background: var(--cream); position: relative; padding-bottom: 220px; overflow: hidden;" id="free-program">
-  <img src="images-for-upload/4.png" alt="Little Dude illustration" loading="lazy" style="position:absolute; bottom:-20px; left: max(40px, calc((100vw - 1100px)/2 + 40px)); width:220px; pointer-events:none;" />
-  <div class="wrap">
-    <div class="free-inner">
-      <div style="display:flex; flex-direction:column;">
-        <span class="section-label">Free Digital Program</span>
-        <h2>Get the Complete humanKIND Classroom Program for Free</h2>
-        <p>The full digital humanKIND Classroom program is available at no cost to early childhood educators.</p>
-        <p>Simply complete the short application and schedule a conversation with Cara to explore how the program can work in your classroom.</p>
-        <p>After our conversation, you&#8217;ll receive access to the complete digital curriculum, with no obligation to purchase anything.</p>
-        <ul class="free-included">
-          <li><span class="check-dot">&#10003;</span> Complete digital curriculum</li>
-          <li><span class="check-dot">&#10003;</span> Nine classroom themes</li>
-          <li><span class="check-dot">&#10003;</span> Digital books and lesson resources</li>
-          <li><span class="check-dot">&#10003;</span> Professional development materials</li>
-          <li><span class="check-dot">&#10003;</span> Access following a conversation with Cara</li>
-        </ul>
-      </div>
-      <div>
-        <div class="form-card">
-          <h3>Apply for free access</h3>
-          <div id="applyFormMsg" style="display:none;color:var(--teal-green);font-weight:700;margin-bottom:16px;font-size:0.95rem;text-align:center;">🎉 Application received! Check your inbox for next steps.</div>
-          <div class="form-group">
-            <label>First name</label>
-            <input type="text" id="applyFirstName" placeholder="Your first name" required />
-          </div>
-          <div class="form-group">
-            <label>Email address</label>
-            <input type="email" id="applyEmail" placeholder="you@school.com" required />
-          </div>
-          <div class="form-group">
-            <label>Role</label>
-            <select id="applyRole" required>
-              <option value="">Select your role</option>
-              <option>Classroom teacher</option>
-              <option>School director or administrator</option>
-              <option>Curriculum coordinator</option>
-              <option>Specialist or support staff</option>
-              <option>Other educator</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>School or organization <span class="label-optional">Optional</span></label>
-            <input type="text" id="applySchool" placeholder="School name" />
-          </div>
-          <div class="form-group">
-            <label>Grade or age group <span class="label-optional">Optional</span></label>
-            <select id="applyGrade">
-              <option value="">Select grade or age group</option>
-              <option>Pre-K (ages 4 to 5)</option>
-              <option>Kindergarten (ages 5 to 6)</option>
-              <option>First Grade (ages 6 to 7)</option>
-              <option>Second Grade (ages 7 to 8)</option>
-              <option>Mixed age group</option>
-            </select>
-          </div>
-          <a href="#" class="btn btn-green" id="applySubmitBtn" onclick="submitApplyForm();return false;" style="width:100%;text-align:center;display:block;">Apply for Free Curriculum Access</a>
-          <p class="form-small">Free access includes a conversation with Cara before enrollment. No purchase required.</p>
-          <p class="share-note">Know an educator who would love this? Send them to humankindclassroom.com to apply.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- CLASSROOM KIT -->
-<section style="background: white;" id="classroom-kit">
+<section style="background: var(--cream);" id="classroom-kit">
   <div class="wrap">
     <div class="kit-inner">
       <div class="kit-image" style="flex-direction:column; gap:16px;">
@@ -1290,13 +1228,11 @@
         <img src="images-for-upload/humankindclassroom-cover.png" alt="humanKIND Classroom program cover" loading="lazy" style="width:100%; border-radius:16px;" />
       </div>
       <div>
-        <p style="font-size:0.95rem;color:#888;margin-bottom:6px;">Prefer everything printed and ready to use?</p>
         <span class="section-label">Classroom Implementation Kit</span>
-        <h2>The humanKIND Classroom Implementation Kit</h2>
+        <h2>The humanKIND Classroom Kit</h2>
         <p>Bring the complete humanKIND experience into your classroom with the physical books, printed curriculum and Little Dude characters ready for children to meet.</p>
         <div class="kit-badge">$397</div>
         <ul class="kit-included">
-          <li><span class="gold-dot">&#10003;</span> Everything in the Free Digital Program</li>
           <li><span class="gold-dot">&#10003;</span> Nine physical Little Dude books</li>
           <li><span class="gold-dot">&#10003;</span> Printed humanKIND Classroom handbook</li>
           <li><span class="gold-dot">&#10003;</span> Little Dude and Bird plush toys</li>
@@ -1315,19 +1251,15 @@
   <div class="wrap">
     <span class="section-label">For Schools</span>
     <h2>We train your teachers.<br>They bring the curriculum to life.</h2>
-    <p style="max-width:680px;">Our Guided School Partnership combines a 90-minute professional development workshop, a live Kindness model lesson and the complete nine-theme curriculum.</p>
-    <p style="max-width:680px;">Teachers then deliver the remaining eight themes, using ready-to-use stories, activities and teaching resources to make social skills part of everyday classroom life.</p>
-    <p style="max-width:680px;">Prefer us to deliver the entire program? Our Premium Partnership includes all nine classroom lessons.</p>
+    <p style="max-width:680px;">Our School Partnership combines a three-hour certified professional development workshop for your teaching team, a live demonstration lesson modeled with the children, and a Classroom Kit.</p>
+    <p style="max-width:680px;">Teachers then bring the nine themes to life using ready-to-use stories, activities, and classroom management and transition strategies, so social skills become part of everyday classroom life.</p>
+    <p style="max-width:680px;">Want us to teach all nine lessons alongside your teachers? Premium Partnership options are available.</p>
     <div class="schools-photos">
       <img src="images-for-upload/photo-classroom.jpg" alt="Cara reading to a class of young children" loading="lazy" style="width:100%;height:280px;object-fit:cover;object-position:center 20%;border-radius:16px;" />
       <img src="images-for-upload/photo-cara-books.jpg" alt="Cara with the full humanKIND Classroom collection" loading="lazy" style="width:100%;height:280px;object-fit:cover;object-position:center top;border-radius:16px;" />
     </div>
-    <div class="partnership-callout">
-      <h3>Guided from $1,800 &nbsp;|&nbsp; Premium from $4,500</h3>
-      <p>Pricing is per classroom. Multi-classroom and whole-school partnerships are available.</p>
-    </div>
     <div style="text-align:center; margin: 0 0 36px;">
-      <a href="https://calendly.com/worldoflittledude/30min" target="_blank" class="btn btn-golden" style="font-size:1.05rem; padding:18px 40px; display:inline-block;">Book a Free 30-Minute Call</a>
+      <a href="https://calendly.com/worldoflittledude/discovery-call" target="_blank" class="btn btn-golden" style="font-size:1.05rem; padding:18px 40px; display:inline-block;">Book a Free 15-Minute Call</a>
       <p style="margin-top:16px; color:rgba(255,255,255,0.8); font-size:0.92rem; margin-bottom:0;">Prefer to get in touch first? <a href="#inquiry-anchor" style="color:var(--golden); font-weight:700;">Send an inquiry.</a></p>
     </div>
     <div id="inquiry-anchor"></div>
@@ -1341,28 +1273,17 @@
       <div class="form-row">
         <div class="form-group"><label>School or organization</label><input type="text" id="schoolOrg" placeholder="School name" /></div>
         <div class="form-group">
-          <label>Number of classrooms</label>
-          <select id="schoolClassrooms">
-            <option value="">Select range</option>
-            <option>1 to 5</option><option>6 to 10</option>
-            <option>11 to 20</option><option>More than 20</option>
+          <label>Age group</label>
+          <select id="schoolAge">
+            <option value="">Select age group</option>
+            <option>Pre-K (ages 3 to 5)</option><option>Kindergarten</option>
+            <option>Grade 1</option><option>Grade 2</option><option>Mixed ages</option>
           </select>
         </div>
       </div>
       <div class="form-group">
-        <label>Support needed</label>
-        <select id="schoolSupport">
-          <option value="">Select type of support</option>
-          <option>Virtual humanKIND Classroom Lab</option>
-          <option>In-person humanKIND Classroom Lab</option>
-          <option>Ongoing coaching and implementation support</option>
-          <option>Full-school partnership</option>
-          <option>Not sure yet</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Anything else you would like to share</label>
-        <textarea id="schoolMessage" placeholder="Tell us about your school and what you are hoping humanKIND Classroom can help with"></textarea>
+        <label>Message</label>
+        <textarea id="schoolMessage" placeholder="Tell us a little about your school"></textarea>
       </div>
       <a href="#" class="btn btn-golden" id="schoolSubmitBtn" onclick="submitSchoolForm();return false;">Send an Inquiry</a>
     </div>
@@ -1435,12 +1356,12 @@
     <span class="section-label">Frequently Asked Questions</span>
     <h2>Good questions, answered.</h2>
     <div class="faq-grid">
-      <div class="faq-item"><h3>Is the digital program really free?</h3><p>Yes. The digital humanKIND Classroom curriculum, nine digital books, classroom visuals and how-to video are free for individual classroom use.</p></div>
-      <div class="faq-item"><h3>What ages is the program designed for?</h3><p>humanKIND Classroom is designed for children ages 3 to 8, including preschool, Pre-K, Kindergarten, Grade 1 and Grade 2. The nine themes cover kindness, empathy, friendship, character education, prosocial skills, and big feelings -- everything young children need to thrive socially in and out of the classroom.</p></div>
+            <div class="faq-item"><h3>What ages is the program designed for?</h3><p>humanKIND Classroom is designed for Pre-K to Grade 2, including preschool, Pre-K, Kindergarten, Grade 1 and Grade 2. The nine themes cover kindness, empathy, friendship, character education, prosocial skills and big feelings, everything young children need to thrive socially in and out of the classroom.</p></div>
       <div class="faq-item"><h3>Do I need to teach the themes in order?</h3><p>No. Educators can follow the suggested sequence or begin with the themes that respond to their classroom's current needs.</p></div>
       <div class="faq-item"><h3>How much preparation is required?</h3><p>The lessons and routines are designed to be practical and low-preparation. Each lesson includes a picture book, discussion questions, and a simple activity that builds self-regulation and prosocial skills. Educators can use individual activities or follow the complete program.</p></div>
-      <div class="faq-item"><h3>Can my whole school use the free program?</h3><p>Individual educators can access the free program for their own classrooms. Schools wanting coordinated implementation and direct support can explore a school partnership.</p></div>
-      <div class="faq-item"><h3>Do you offer virtual and in-person support?</h3><p>Yes. Cara offers virtual and in-person humanKIND Classroom Labs, demonstration lessons, coaching and customized school partnerships.</p></div>
+      <div class="faq-item"><h3>Can my whole school use humanKIND Classroom?</h3><p>Yes. Professional development trains your entire teaching team in one three-hour session, and School Partnerships add live classroom modeling, parent newsletters and follow-up support. Individual teachers can start with the Classroom Kit.</p></div>
+      <div class="faq-item"><h3>Do you offer virtual and in-person support?</h3><p>Yes. Cara leads in-person professional development workshops, live classroom demonstration lessons and customized school partnerships. Classroom Kit buyers also receive a 30-minute implementation call with Cara.</p></div>
+      <div class="faq-item"><h3>Do teachers receive a certificate?</h3><p>Yes, we provide a certificate of completion for PD hours.</p></div>
       <div class="faq-item"><h3>Is shipping included in the Classroom Kit?</h3><p>U.S. shipping is included. International shipping is calculated separately.</p></div>
       <div class="faq-item"><h3>What is the Brain Vacation theme?</h3><p>Brain Vacation is one of the nine humanKIND Classroom themes and focuses on executive function skills -- the building blocks of focus, impulse control, flexible thinking, and self-regulation. Young children need these skills to manage transitions, follow multi-step directions, and stay regulated throughout the school day. The Brain Vacation unit gives teachers a simple, story-based way to introduce and practice these skills in preschool, Pre-K, and early primary classrooms.</p></div>
     </div>
@@ -1455,9 +1376,10 @@
   </a>
   <div class="wrap">
     <span class="section-label">Get Started</span>
-    <h2>Ready to bring humanKIND Classroom to your class?</h2>
-    <p>Apply for free access to the complete digital program. Cara reviews every application personally and will be in touch within 48 hours.</p>
-    <a href="#free-program" class="btn btn-white">Apply for Free Access</a>
+    <h2>Ready to bring humanKIND Classroom to your school?</h2>
+    <p>Try a free sample book and lesson plan, or book a short call with Cara to find the right fit for your school.</p>
+    <a href="#" class="btn btn-white" onclick="openPopup();return false;">Get the Free Book + Lesson Plan</a>
+    <a href="https://calendly.com/worldoflittledude/discovery-call" target="_blank" rel="noopener" style="display:inline-block; margin-left:12px; padding:10px 22px; border:2px solid rgba(255,255,255,0.8); border-radius:50px; color:white; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.9rem; text-decoration:none;">Book a Free 15-Minute Call</a>
     <p class="supporting">For educators in early childhood classrooms. No complicated training. Just practical stories and routines you can use straight away.</p>
   </div>
 </section>
@@ -1472,7 +1394,6 @@
     <div class="footer-col">
       <p class="footer-col-title">Program</p>
       <a href="#how-it-works">How It Works</a>
-      <a href="#free-program">Free Program</a>
       <a href="#classroom-kit">Classroom Kit</a>
       <a href="#for-schools">For Schools</a>
       <a href="about.html">About Cara</a>
@@ -1499,8 +1420,7 @@
     var name = document.getElementById('schoolName').value.trim();
     var email = document.getElementById('schoolEmail').value.trim();
     var org = document.getElementById('schoolOrg').value.trim();
-    var classrooms = document.getElementById('schoolClassrooms').value;
-    var support = document.getElementById('schoolSupport').value;
+    var age = document.getElementById('schoolAge').value;
     var message = document.getElementById('schoolMessage').value.trim();
     if (!name || !email) { alert('Please fill in your name and email!'); return; }
     // Send to Systeme.io
@@ -1511,7 +1431,7 @@
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify({
         name: name, email: email, school: org || 'Not provided',
-        classrooms: classrooms || 'Not provided', support: support || 'Not provided',
+        age_group: age || 'Not provided',
         message: message || 'Not provided',
         _subject: 'New School Partnership Inquiry — humanKIND Classroom'
       })
@@ -1525,34 +1445,6 @@
     var formData = new FormData();
     formData.append('email', email);
     fetch(actionUrl, { method: 'POST', body: formData, mode: 'no-cors' });
-  }
-
-  // Application form submission
-  function submitApplyForm() {
-    var firstName = document.getElementById('applyFirstName').value.trim();
-    var email = document.getElementById('applyEmail').value.trim();
-    var role = document.getElementById('applyRole').value;
-    var school = document.getElementById('applySchool').value.trim();
-    var grade = document.getElementById('applyGrade').value;
-    if (!firstName || !email || !role) {
-      alert('Please fill in your name, email and role!');
-      return;
-    }
-    // Send to Systeme.io
-    postToSysteme('https://systeme.io/embedded/45004968/subscription', email);
-    // Send notification to Cara via Formspree
-    fetch('https://formspree.io/f/moevlkda', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({
-        name: firstName, email: email, role: role,
-        school: school || 'Not provided', grade: grade || 'Not provided',
-        _subject: 'New Application — humanKIND Classroom'
-      })
-    });
-    // Show success
-    document.getElementById('applySubmitBtn').style.display = 'none';
-    document.getElementById('applyFormMsg').style.display = 'block';
   }
 
   // Free book popup form submission
@@ -1582,6 +1474,8 @@
   document.getElementById('bookPopup').addEventListener('click', function(e) {
     if (e.target === this) closePopup();
   });
+  // Open straight away when arriving from another page via #free-book
+  if (window.location.hash === '#free-book') { openPopup(); sessionStorage.setItem('popupShown', '1'); }
   // Auto-open after 15 seconds (only once per session)
   if (!sessionStorage.getItem('popupShown')) {
     setTimeout(function() {
