@@ -146,6 +146,28 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.12);
     }
     .story-photo img { width: 100%; height: 560px; object-fit: cover; object-position: center top; display: block; }
+
+    /* Video pop-up */
+    .video-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .video-thumb .play-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 88px; height: 88px; border-radius: 50%;
+      background: rgba(244,73,51,0.95); box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s;
+    }
+    .video-thumb:hover .play-btn, .video-thumb:focus-visible .play-btn { transform: translate(-50%, -50%) scale(1.08); }
+    .video-thumb .play-btn::before {
+      content: ""; margin-left: 6px;
+      border-style: solid; border-width: 16px 0 16px 26px;
+      border-color: transparent transparent transparent white;
+    }
+    .video-modal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 20px; }
+    .video-modal.open { display: flex; }
+    .video-modal-inner { position: relative; height: min(88vh, 820px); aspect-ratio: 9 / 16; max-width: 100%; background: black; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .video-modal-inner iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-close { position: absolute; top: -14px; right: -14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: white; color: #333; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    @media (max-width: 640px) { .video-close { top: 8px; right: 8px; } }
     .story-caption {
       margin-top: 14px;
       font-size: 0.84rem;
@@ -422,7 +444,10 @@
   <div class="story-inner">
     <div>
       <div class="story-photo">
-        <img src="preview_starts_story.webp" alt="Cara reading a Little Dude book" />
+        <button type="button" class="video-thumb" id="videoOpen" aria-label="Play video: Cara teaching a humanKIND Classroom lesson">
+          <img src="preview_starts_story.webp" alt="Cara reading a Little Dude book" />
+          <span class="play-btn" aria-hidden="true"></span>
+        </button>
       </div>
       <p class="story-caption">9 themes. 9 stories. One familiar little dog.</p>
     </div>
@@ -586,6 +611,26 @@
   function closeMenu() {
     document.getElementById('mobileNav').classList.remove('open');
   }
+</script>
+
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video: a humanKIND Classroom lesson">
+  <div class="video-modal-inner">
+    <button type="button" class="video-close" id="videoClose" aria-label="Close video">&times;</button>
+    <iframe id="videoFrame" title="Cara teaching a humanKIND Classroom lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+<script>
+  (function () {
+    var modal = document.getElementById('videoModal');
+    var frame = document.getElementById('videoFrame');
+    var src = 'https://www.youtube-nocookie.com/embed/amJC0blqDM4?autoplay=1&rel=0&playsinline=1';
+    function openV() { frame.src = src; modal.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('videoClose').focus(); }
+    function closeV() { modal.classList.remove('open'); frame.src = ''; document.body.style.overflow = ''; document.getElementById('videoOpen').focus(); }
+    document.getElementById('videoOpen').addEventListener('click', openV);
+    document.getElementById('videoClose').addEventListener('click', closeV);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeV(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeV(); });
+  })();
 </script>
 </body>
 </html>
