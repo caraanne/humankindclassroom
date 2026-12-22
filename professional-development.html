@@ -240,6 +240,25 @@
       .pd-grid { grid-template-columns: 1fr; gap: 28px; }
       .pd-form { padding: 24px 20px; }
     }
+  
+    /* ===== VIDEO TESTIMONIALS ===== */
+    .pd-videos { background: white; padding: 64px 0; }
+    .pd-videos h2 { text-align:center; font-family:'Nunito',sans-serif; font-weight:900; color: var(--dusty-navy); font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 8px; }
+    .pd-videos .pd-sub { text-align:center; color:#666; margin-bottom: 32px; }
+    .pd-video-row { display:flex; gap: 32px; justify-content:center; flex-wrap:wrap; }
+    .pd-video-card { width: 240px; text-align:center; }
+    .pd-video-card p { font-size:0.92rem; color:#555; line-height:1.5; margin-top:12px; }
+    .video-thumb { position: relative; display:block; width:100%; aspect-ratio: 9 / 16; padding:0; border:0; background: var(--dusty-navy); border-radius:16px; overflow:hidden; cursor:pointer; box-shadow: 0 6px 22px rgba(0,0,0,0.12); }
+    .video-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .video-thumb .play-btn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; background: rgba(244,73,51,0.95); box-shadow: 0 8px 28px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transition: transform 0.2s; }
+    .video-thumb:hover .play-btn, .video-thumb:focus-visible .play-btn { transform: translate(-50%,-50%) scale(1.08); }
+    .video-thumb .play-btn::before { content:""; margin-left:5px; border-style:solid; border-width:14px 0 14px 22px; border-color: transparent transparent transparent white; }
+    .video-modal { display:none; position:fixed; inset:0; z-index:1000; background: rgba(0,0,0,0.82); align-items:center; justify-content:center; padding:20px; }
+    .video-modal.open { display:flex; }
+    .video-modal-inner { position:relative; height:min(88vh, 820px); aspect-ratio: 9 / 16; max-width:100%; background:black; border-radius:16px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .video-modal-inner iframe { width:100%; height:100%; border:0; display:block; }
+    .video-close { position:absolute; top:-14px; right:-14px; z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:white; color:#333; font-size:1.5rem; line-height:1; cursor:pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    @media (max-width: 640px) { .video-close { top:8px; right:8px; } .pd-video-row { gap: 20px; } .pd-video-card { width: 44%; min-width: 150px; } .video-thumb .play-btn { width:56px; height:56px; } .video-thumb .play-btn::before { border-width:11px 0 11px 17px; } }
   </style>
 </head>
 <body>
@@ -279,6 +298,30 @@
   <p>Hands-on training that helps early childhood educators build social skills, support emotional regulation, and create classroom routines that work.</p>
 </section>
 
+<!-- VIDEO TESTIMONIALS -->
+<section class="pd-videos">
+  <div class="pd-wrap">
+    <h2>Hear from educators</h2>
+    <p class="pd-sub">Short clips from Cara's workshops.</p>
+    <div class="pd-video-row">
+      <div class="pd-video-card">
+        <button type="button" class="video-thumb" data-video="J7YjHnHJJKs" data-title="Educators at Child Australia share their experience of Cara's workshop" aria-label="Play video: Educators at Child Australia share their experience of Cara's workshop">
+          <img src="https://i.ytimg.com/vi/J7YjHnHJJKs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/J7YjHnHJJKs/hqdefault.jpg';" alt="" loading="lazy" />
+          <span class="play-btn" aria-hidden="true"></span>
+        </button>
+        <p>Educators at Child Australia share their experience of Cara's workshop</p>
+      </div>
+      <div class="pd-video-card">
+        <button type="button" class="video-thumb" data-video="h0yPCgQ4rtM" data-title="Educators at BOOST share their experience of Cara's workshop" aria-label="Play video: Educators at BOOST share their experience of Cara's workshop">
+          <img src="https://i.ytimg.com/vi/h0yPCgQ4rtM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/h0yPCgQ4rtM/hqdefault.jpg';" alt="" loading="lazy" />
+          <span class="play-btn" aria-hidden="true"></span>
+        </button>
+        <p>Educators at BOOST share their experience of Cara's workshop</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONNECTION LAB -->
 <section class="pd-section">
   <div class="pd-wrap">
@@ -287,7 +330,7 @@
         <span class="pd-label">For Your School</span>
         <h2>The Connection Lab</h2>
         <p>A 3-hour professional development workshop for your teaching team, led by Cara at your school.</p>
-        <p style="font-size:0.95rem; color:#666;">Developed and facilitated by Cara Zelas, Montessori educator, author, and presenter at SXSW EDU, Child Australia, and the Connecticut Afterschool Network.</p>
+        <p style="font-size:0.95rem; color:#666;">Developed and facilitated by Cara Zelas, Montessori educator, author, and presenter at SXSW EDU, Child Australia, BOOST, and the Connecticut Afterschool Network.</p>
         <p style="font-weight:700; color:var(--dusty-navy); margin-bottom:8px;">Sound familiar?</p>
         <ul class="pd-list">
           <li>Repeating the same reminders all day</li>
@@ -417,5 +460,34 @@
   function closeMenu() { document.getElementById('mobileNav').classList.remove('open'); }
 </script>
 
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video testimonial">
+  <div class="video-modal-inner">
+    <button type="button" class="video-close" id="videoClose" aria-label="Close video">&times;</button>
+    <iframe id="videoFrame" title="Video testimonial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+<script>
+  (function () {
+    var modal = document.getElementById('videoModal');
+    var frame = document.getElementById('videoFrame');
+    var lastBtn = null;
+    function openV(btn) {
+      lastBtn = btn;
+      frame.title = btn.getAttribute('data-title');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
+      modal.classList.add('open'); document.body.style.overflow = 'hidden';
+      document.getElementById('videoClose').focus();
+    }
+    function closeV() {
+      modal.classList.remove('open'); frame.src = ''; document.body.style.overflow = '';
+      if (lastBtn) lastBtn.focus();
+    }
+    var btns = document.querySelectorAll('.video-thumb');
+    for (var i = 0; i < btns.length; i++) { (function (b) { b.addEventListener('click', function () { openV(b); }); })(btns[i]); }
+    document.getElementById('videoClose').addEventListener('click', closeV);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeV(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeV(); });
+  })();
+</script>
 </body>
 </html>
